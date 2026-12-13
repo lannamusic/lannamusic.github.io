@@ -61,28 +61,32 @@ url.searchParams.set(
     window.location.origin);
 iframe.src = url.toString();
 
-// End of the video
+// Handle state events coming from YouTube player
 let endTimeout = null;
+let playerState = -1;
 function onPlayerStateChange(event) {
-
-    if (event.data === YT.PlayerState.ENDED) {
-
+	let newState = -1;
+    newState = event['data'];
+	playerState = newState;
+    console.log("YouTube player state has changed to " + newState);
+    if (newState === YT.PlayerState.ENDED) {
+		console.log("YouTube video playing has ended");
         clearTimeout(endTimeout);
-
-        // Wait for 4 seconds after the end of the video
+        // Wait for 4 seconds after the end of the video, then reset its position
         endTimeout = setTimeout(() => {
             score.style.transform = "translateX(0px)";
         }, 4000);
     }
+	if (newState === YT.PlayerState.PLAYING) {
+	    requestAnimationFrame(translateScore);
+    }
 }
-
 // Load YouTube API
 let player = null;
 window.onYouTubeIframeAPIReady = function () {
     player = new YT.Player(
             iframe, {
             events: {
-                onReady: onPlayerReady,
                 onStateChange: onPlayerStateChange
             }
         });
@@ -99,11 +103,7 @@ if (!window.YT) {
 }
 
 // Translate the score
-function onPlayerReady() {
-    requestAnimationFrame(updateScore);
-}
-
-function updateScore() {
+function translateScore() {
     if (
         player &&
         typeof player.getCurrentTime === "function") {
@@ -118,7 +118,9 @@ function updateScore() {
         const translateX = Math.min(0, targetX - x);
         score.style.transform = `translateX(${translateX}px)`;
     }
-    requestAnimationFrame(updateScore);
+    if (playerState === YT.PlayerState.PLAYING) {
+		requestAnimationFrame(translateScore);
+	}
 }
 
 })();
