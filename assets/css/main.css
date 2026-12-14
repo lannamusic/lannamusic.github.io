@@ -1573,7 +1573,18 @@ textarea {
   -webkit-transform: translate(-50%, 0);
           transform: translate(-50%, 0);
 }
+/* For YouTube video and SVG music score */
 div.synced-score {
   overflow: hidden;
   width: 100%;
+}
+div.highlighted-score {
+	position: relative;
+}
+div.highlight { /* height is set dynamically in video-player.js */
+	position: absolute;
+	bottom: 0;
+	left:0;
+	width: 25%;
+	background-color: var(--hero-overlay);
 }

@@ -42,6 +42,10 @@ if (!score) {
     console.error("No SVG score found");
     return;
 }
+// Append highlight div element
+const scoreHeight = score.getBoundingClientRect().height;
+score.insertAdjacentHTML("afterend", `<div class="highlight" style="height:${scoreHeight}px"></div>`);
+
 
 // Time to X conversion
 function timeToX(time) {
