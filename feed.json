@@ -10,6 +10,18 @@
     },
     "items": [
         {
+            "id": "https://lannamusic.github.io/ephlngaehny/",
+            "url": "https://lannamusic.github.io/ephlngaehny/",
+            "title": " เพลงแห่น้อย",
+            "author": {
+                "name": "Stéphane"
+            },
+            "tags": [
+            ],
+            "date_published": "2026-12-26T21:43:29+07:00",
+            "date_modified": "2026-12-26T22:10:13+07:00"
+        },
+        {
             "id": "https://lannamusic.github.io/lamai/",
             "url": "https://lannamusic.github.io/lamai/",
             "title": "เพลงละม้าย",
@@ -117,18 +129,6 @@
             ],
             "date_published": "2023-08-26T17:55:53+07:00",
             "date_modified": "2026-10-11T23:21:50+07:00"
-        },
-        {
-            "id": "https://lannamusic.github.io/so-waenkaeo/",
-            "url": "https://lannamusic.github.io/so-waenkaeo/",
-            "title": "เพลงซอแว่นแก้ว ",
-            "author": {
-                "name": "Stéphane"
-            },
-            "tags": [
-            ],
-            "date_published": "2023-06-01T16:44:10+07:00",
-            "date_modified": "2026-10-11T23:22:25+07:00"
         }
     ]
 }

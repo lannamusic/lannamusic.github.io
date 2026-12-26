@@ -3,12 +3,24 @@
     <title>Lanna Music</title>
     <link href="https://lannamusic.github.io/feed.xml" rel="self" />
     <link href="https://lannamusic.github.io" />
-    <updated>2026-10-11T23:22:25+07:00</updated>
+    <updated>2026-12-26T22:10:13+07:00</updated>
     <author>
         <name>Stéphane</name>
     </author>
     <id>https://lannamusic.github.io</id>
 
+    <entry>
+        <title> เพลงแห่น้อย</title>
+        <author>
+            <name>Stéphane</name>
+        </author>
+        <link href="https://lannamusic.github.io/ephlngaehny/"/>
+        <id>https://lannamusic.github.io/ephlngaehny/</id>
+
+        <updated>2026-12-26T21:43:29+07:00</updated>
+            <summary></summary>
+        <content></content>
+    </entry>
     <entry>
         <title>เพลงละม้าย</title>
         <author>
@@ -115,18 +127,6 @@
         <id>https://lannamusic.github.io/fon-wi/</id>
 
         <updated>2023-08-26T17:55:53+07:00</updated>
-            <summary></summary>
-        <content></content>
-    </entry>
-    <entry>
-        <title>เพลงซอแว่นแก้ว </title>
-        <author>
-            <name>Stéphane</name>
-        </author>
-        <link href="https://lannamusic.github.io/so-waenkaeo/"/>
-        <id>https://lannamusic.github.io/so-waenkaeo/</id>
-
-        <updated>2023-06-01T16:44:10+07:00</updated>
             <summary></summary>
         <content></content>
     </entry>
