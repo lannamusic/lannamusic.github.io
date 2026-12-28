@@ -42,10 +42,8 @@ if (!score) {
     console.error("No SVG score found");
     return;
 }
-// Append highlight div element
-const scoreHeight = score.getBoundingClientRect().height;
-score.insertAdjacentHTML("afterend", `<div class="highlight" style="height:${scoreHeight}px"></div>`);
 
+const scoreHeight = score.getBoundingClientRect().height;
 
 // Time to X conversion
 function timeToX(time) {
@@ -113,14 +111,16 @@ function translateScore() {
         typeof player.getCurrentTime === "function") {
         const time = player.getCurrentTime();
         const x = timeToX(time);
-        const parentWidth =
+        const scoreWidth =
             score.parentElement
             .getBoundingClientRect()
             .width;
-        const targetX = parentWidth * 0.33;
-        // Do not translate until 33% of the screen
-        const translateX = Math.min(0, targetX - x);
-        score.style.transform = `translateX(${translateX}px)`;
+        const translateScoreX = Math.min(0, scoreWidth * 0.33 - x); // Do not translate the score until 33% of the screen
+        score.style.transform = `translateX(${translateScoreX}px)`;
+		// Append highlight div element
+		const translateHighlightX = Math.max(scoreWidth * 0.25, x); // Translate the highlight up to 25% of the screen
+        score.insertAdjacentHTML("afterend", `<div class="highlight" left="${translateHighlightX}px" style="height:${scoreHeight}px"></div>`);
+
     }
     if (playerState === YT.PlayerState.PLAYING) {
 		requestAnimationFrame(translateScore);
