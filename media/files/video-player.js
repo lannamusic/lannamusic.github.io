@@ -119,7 +119,7 @@ function translateScore() {
 		    // Append highlight div element
 			score.insertAdjacentHTML("afterend", `<div id="highlight" class="highlight" style="height:${scoreHeight}px"></div>`);
 		} else {
-		    const translateHighlightX = Math.max(scoreWidth * 0.25, x); // Translate the highlight up to 25% of the screen
+		    const translateHighlightX = Math.min(scoreWidth * 0.25, x); // Translate the highlight up to 25% of the screen
             document.getElementById("highlight").style.left = `${translateHighlightX}px`;
 		}
     }
