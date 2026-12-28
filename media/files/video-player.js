@@ -71,6 +71,9 @@ function onPlayerStateChange(event) {
     console.log("YouTube player state has changed to " + newState);
     if (newState === YT.PlayerState.ENDED) {
 		console.log("YouTube video playing has ended");
+		// Remove the highlight
+		let highlightElement = document.getElementById("highlight");
+		if (highlightElement) { highlightElement.remove(); }
         clearTimeout(endTimeout);
         // Wait for 4 seconds after the end of the video, then reset its position
         endTimeout = setTimeout(() => {
