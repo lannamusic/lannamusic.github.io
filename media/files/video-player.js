@@ -120,7 +120,7 @@ function translateScore() {
 			score.insertAdjacentHTML("afterend", `<div id="highlight" class="highlight" style="height:${scoreHeight}px"></div>`);
 		} else {
 		    const translateHighlightX = Math.max(scoreWidth * 0.25, x); // Translate the highlight up to 25% of the screen
-            document.getElementById("highlight").left = `${translateHighlightX}px`;
+            document.getElementById("highlight").style.left = `${translateHighlightX}px`;
 		}
     }
     if (playerState === YT.PlayerState.PLAYING) {
