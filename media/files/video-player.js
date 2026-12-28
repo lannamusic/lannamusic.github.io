@@ -117,10 +117,13 @@ function translateScore() {
             .width;
         const translateScoreX = Math.min(0, scoreWidth * 0.33 - x); // Do not translate the score until 33% of the screen
         score.style.transform = `translateX(${translateScoreX}px)`;
-		// Append highlight div element
-		const translateHighlightX = Math.max(scoreWidth * 0.25, x); // Translate the highlight up to 25% of the screen
-        score.insertAdjacentHTML("afterend", `<div class="highlight" left="${translateHighlightX}px" style="height:${scoreHeight}px"></div>`);
-
+		if (getElementById("highlight") == null) {
+		    // Append highlight div element
+			score.insertAdjacentHTML("afterend", `<div id="highlight" class="highlight" style="height:${scoreHeight}px"></div>`);
+		} else {
+		    const translateHighlightX = Math.max(scoreWidth * 0.25, x); // Translate the highlight up to 25% of the screen
+            getElementById("highlight").left = `${translateHighlightX}px`;
+		}
     }
     if (playerState === YT.PlayerState.PLAYING) {
 		requestAnimationFrame(translateScore);
