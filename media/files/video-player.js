@@ -1,14 +1,12 @@
 
 (() => {
+// Read sync data from the HTML document
 const syncElement = document.querySelector('[data-sync]');
 if (!syncElement) {
     console.log('No element has data-sync attribute');
     return;
 }
-
-// Read sync data
 let sync;
-
 try {
     sync = JSON.parse(syncElement.dataset.sync);
 }
@@ -117,12 +115,12 @@ function translateScore() {
             .width;
         const translateScoreX = Math.min(0, scoreWidth * 0.33 - x); // Do not translate the score until 33% of the screen
         score.style.transform = `translateX(${translateScoreX}px)`;
-		if (getElementById("highlight") == null) {
+		if (document.getElementById("highlight") == null) {
 		    // Append highlight div element
 			score.insertAdjacentHTML("afterend", `<div id="highlight" class="highlight" style="height:${scoreHeight}px"></div>`);
 		} else {
 		    const translateHighlightX = Math.max(scoreWidth * 0.25, x); // Translate the highlight up to 25% of the screen
-            getElementById("highlight").left = `${translateHighlightX}px`;
+            document.getElementById("highlight").left = `${translateHighlightX}px`;
 		}
     }
     if (playerState === YT.PlayerState.PLAYING) {
