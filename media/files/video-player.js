@@ -19,19 +19,53 @@ catch(error) {
 if (
     !Array.isArray(sync) ||
     sync.length < 2 ||
-    typeof sync[0].time !== "number" ||
-    typeof sync[0]["x-offset"] !== "number" ||
-    typeof sync[1].time !== "number" ||
-    typeof sync[1]["x-offset"] !== "number") {
+    !sync.every(point =>
+        point !== null &&
+        typeof point === "object" &&
+        typeof point.time === "number" &&
+        Number.isFinite(point.time) &&
+        typeof point["x-offset"] === "number" &&
+        Number.isFinite(point["x-offset"])
+    )
+) {
     console.error('Data-sync format is not valid', sync);
     return;
 }
-// Sync points
-const TIME_1 = sync[0].time;
-const X_1 = sync[0]["x-offset"];
-const TIME_2 = sync[sync.length - 1].time;
-const X_2 = sync[sync.length - 1]["x-offset"];
-const PIXELS_PER_SECOND = (X_2 - X_1) / (TIME_2 - TIME_1);
+// Check that timestamps are correctly ordered.
+for (let i = 1; i < sync.length; i++) {
+    if (sync[i].time <= sync[i - 1].time) {
+        console.error(
+            'Sync points must have strictly increasing times',
+            sync
+        );
+        return;
+    }
+}
+// Time to X conversion
+function timeToX(time) {
+     // X is constant before the first sync point
+    if (time <= sync[0].time) {
+        return sync[0]["x-offset"];
+    }
+    // and after the last sync point
+    if (time >= sync[sync.length - 1].time) {
+        return sync[sync.length - 1]["x-offset"];
+    }
+	// Linear interpolation in between
+    // 1. Look for the points surrounding the current time
+    for (let i = 0; i < sync.length - 1; i++) {
+
+        const point1 = sync[i];
+        const point2 = sync[i + 1];
+
+        if ( time >= point1.time && time <= point2.time ) {
+            // 2. Linear interpolation
+            const ratio = (time - point1.time) / (point2.time - point1.time);
+            return point1["x-offset"] + ratio * ( point2["x-offset"] - point1["x-offset"] );
+        }
+    }
+    return sync[sync.length - 1]["x-offset"]; // By default return the last sync point x-offset
+}
 
 // Score
 const score = syncElement.querySelector('svg');
@@ -43,11 +77,6 @@ if (!score) {
 
 const scoreHeight = score.getBoundingClientRect().height;
 
-// Time to X conversion
-function timeToX(time) {
-    // Linear interpolation between the 1st and the last sync point
-    return X_1 + (time - TIME_1) * PIXELS_PER_SECOND;
-}
 
 // YouTube video
 const iframe = syncElement.querySelector('iframe');
